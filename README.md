@@ -17,7 +17,9 @@ Steam integration for game files and cloud saves, and the same for the GOG versi
 ## Features
 
 - **Dual screen**: Full implementation of the in-game menu for dual screen devices. Show map, use items, change your crest and more
-- **Steam and GOG integration (optional)**: Sign in to Steam or GOG and the app downloads the game files and syncs your cloud saves for you
+- **Foldables (half-folded)**: Hold a foldable half open like a laptop and the game moves to the top half, with the dual-screen menu on the bottom half (see [On-screen controls and foldables](#on-screen-controls-and-foldables))
+- **On-screen controls (optional)**: Touch buttons and a floating stick, movable and resizable, and GameHub layouts (`.gtheme`) can be imported
+- **Steam integration (optional)**: Sign in to Steam if you want the app to download game files and/or your Steam cloud saves for you
 - **High performance**: Compiles to native arm64 via IL2CPP and uses Vulkan shaders
 - **Fully open source and legal**: Supply your own game files manually, or sign in to Steam or GOG and the app downloads them for you
 - **Compilation on device**: Download the APK and supply the game files, porting happens on device (20–30 min on Snapdragon 8 Gen 2)
@@ -146,17 +148,37 @@ Built and played on device. Links go to the page each was downloaded from.
 If a mod is not working for you, feel free to open an issue, but I cannot guarantee that
 all mods will be supported.
 
-## Cloud Saves
+## On-screen controls and foldables
 
-Sign in to Steam or GOG on the launcher's **Sign in** button and you get that account's cloud
-saves: Steam Cloud, or GOG's cloud saves (the ones GOG Galaxy syncs on Windows and macOS).
-Pull before you play, push when you're done, or let the launcher do both automatically (see
-settings). Save conflicts are handled, but back your saves up if you want to be certain nothing
-is lost.
+Both are in the launcher's settings, and both are off by default.
 
-One account at a time: cloud saves sync with one place, so signing in to Steam signs you out of
-GOG and the other way round, including when you sign in to download the game. To switch, sign
-out and sign in to the other.
+**On-screen controls.** Touch buttons and a floating stick drawn over the game.
+They press the same keyboard keys the PC version uses (arrows to move, Z, X, C
+and so on), so the game's own bindings apply. **Edit layout** opens the editor:
+tap a control to select it, drag to move it, pinch or use −/+ to resize it, hide
+the ones you don't need, and set the opacity. There are two layouts to edit,
+*Full screen* and *Half folded*, because a half-open foldable is held
+differently. The controls hide while a controller is in use and come back on
+the next touch.
+
+**GameHub layouts.** A layout made in GameHub's *Keys and layout* editor for the
+PC game works as-is: export or download it as a `.gtheme` file and choose
+**Import GameHub layout**. Its icons come along, and **Use built-in** goes back
+to the plain layout. Your position edits are kept separately from the layout
+file.
+
+**Half-folded mode** (needs *Dual screen* on). On a book-style foldable such as
+the Galaxy Z Fold, held half open with the hinge across the middle, the game
+takes the top half and the dual-screen menu appears in the middle of the bottom
+half, with room for the on-screen controls on either side. Open the phone flat
+and the game takes the whole screen again. It uses the hinge sensor, so phones
+without one are unaffected.
+
+## Steam Cloud Saves
+
+If you sign in to Steam, you also get your Steam Cloud saves. Pull before you play, push
+when you're done, or let the launcher do both automatically (see settings). Save conflicts
+are handled, but back your saves up if you want to be certain nothing is lost.
 
 Signing in to Steam, by QR code or password, goes through
 [JavaSteam](https://github.com/Longi94/JavaSteam), an open-source Steam client library. Signing
