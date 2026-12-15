@@ -138,6 +138,7 @@ class SettingsStore(context: Context) {
     var directPresent: Boolean
         get() = prefs.getBoolean(KEY_DIRECT_PRESENT, true)
         set(value) { prefs.edit().putBoolean(KEY_DIRECT_PRESENT, value).apply() }
+     /**
      * On-screen touch controls, drawn over the game by the activity (see
      * shell/TouchControlsView.java) and turned into the keyboard keys the
      * game's own bindings expect. The layout is the built-in one or an
